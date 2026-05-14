@@ -1,0 +1,12 @@
+[build]
+builder = "nixpacks"
+buildCommand = "pnpm install --frozen-lockfile && pnpm --filter @workspace/discord-bot run build"
+
+[deploy]
+startCommand = "pnpm --filter @workspace/discord-bot run start"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 5
+
+[[deploy.healthchecks]]
+type = "cmd"
+cmd = "node -e \"process.exit(0)\""
